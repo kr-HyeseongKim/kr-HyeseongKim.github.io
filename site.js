@@ -1,5 +1,6 @@
-// Builds the page from content/data.json.
-// The easiest way to change the content is the local editor (homepage-admin).
+// Builds the page from the content published in the editor (https://hyeseong-admin.web.app).
+// content/data.json is a backup copy, shown when the editor's database can't be reached.
+const PUBLISHED = 'https://firestore.googleapis.com/v1/projects/hyeseong-admin/databases/(default)/documents/site/published';
 
 const ICONS = {
   email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
@@ -191,10 +192,12 @@ scrim.addEventListener('click', () => setMenu(false));
 document.querySelector('.sidebar').addEventListener('click', (e) => e.target.closest('.nav a') && setMenu(false));
 document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
 
-// ----- Live preview from the local editor (same origin only) -----
+// ----- Live preview inside the editor (same origin only) -----
+let previewing = false;
 addEventListener('message', (e) => {
   if (e.origin !== location.origin || !e.data) return;
   if (e.data.type === 'preview') {
+    previewing = true;
     const y = scrollY;
     render(e.data.data);
     scrollTo(0, y);
@@ -205,10 +208,30 @@ addEventListener('message', (e) => {
   }
 });
 
+async function getJSON(url, options) {
+  const res = await fetch(url, options);
+  if (!res.ok) throw new Error(`${url} (${res.status})`);
+  return res.json();
+}
+async function getContent() {
+  // Both are requested at once, so falling back to the copy costs no extra wait.
+  const backup = getJSON('content/data.json', { cache: 'no-cache' });
+  backup.catch(() => {});
+  try {
+    const doc = await getJSON(PUBLISHED, { cache: 'no-store', signal: AbortSignal.timeout(3000) });
+    const data = JSON.parse(doc.fields.json.stringValue);
+    if (!Array.isArray(data.sections)) throw new Error('unexpected content');
+    return data;
+  } catch (err) {
+    console.warn('Showing the backup copy:', err);
+    return backup;
+  }
+}
+
 async function load() {
-  const res = await fetch('content/data.json', { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`content/data.json (${res.status})`);
-  render(await res.json());
+  const data = await getContent();
+  if (previewing) return; // the editor has already sent what to show
+  render(data);
   // Content loads after the page, so jump to #section links once it's in place.
   if (location.hash) {
     await document.fonts.ready;

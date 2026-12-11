@@ -200,7 +200,7 @@ addEventListener('message', (e) => {
     scrollTo(0, y);
   } else if (e.data.type === 'goto') {
     clicked = null;
-    location.hash = e.data.id;
+    location.replace(`#${e.data.id}`); // adds no Back-button step
     route();
   }
 });

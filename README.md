@@ -14,7 +14,8 @@ GitHub 웹에서 직접 고칠 수도 있습니다. `content/data.json` → 연�
 |---|---|
 | `content/data.json` | 이름, 소개, 링크, 섹션과 모든 항목 |
 | `profile.jpg` | 프로필 사진 |
-| `cv.pdf` | CV 파일 |
+| `Hyeseong Kim_CV.pdf` | CV 파일 |
+| `cv.pdf` | 같은 CV (예전에 공유한 링크용) |
 | `index.html`, `style.css`, `site.js` | 디자인 (내용 수정 시 건드릴 필요 없음) |
 
 ## data.json의 형식 (참고)

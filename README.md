@@ -16,6 +16,7 @@ GitHub Pages로 운영되는 홈페이지입니다. 글 내용은 편집기에�
 | `profile.jpg` | 프로필 사진 |
 | `Hyeseong Kim_CV.pdf` | CV 파일 |
 | `cv.pdf` | 같은 CV (예전에 공유한 링크용) |
+| `favicon.*`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` | 탭·즐겨찾기·홈 화면 아이콘 |
 | `index.html`, `style.css`, `site.js` | 디자인 (내용 수정 시 건드릴 필요 없음) |
 
 ## data.json의 형식 (참고)

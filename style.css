@@ -1,30 +1,32 @@
-/* ----- Colors: warm paper + muted clay (light) ----- */
+/* ----- Colors: clear white + indigo, with plum red as the point color (light) ----- */
 :root {
-  --bg: #faf8f3;
-  --surface: #f3efe6;
-  --raised: #fffdf9;
-  --text: #2b2a27;
-  --muted: #5f5a51;
-  --faint: #8c867b;
-  --border: #e5dfd3;
-  --accent: #b9653f;
-  --accent-soft: #f3e5da;
-  --shadow: 0 1px 2px rgba(60, 50, 30, .06), 0 8px 24px rgba(60, 50, 30, .08);
+  --bg: #ffffff;
+  --surface: #f4f8fa;
+  --raised: #ffffff;
+  --text: #1f2d37;
+  --muted: #566570;
+  --faint: #6b7983;
+  --border: #e1e9ed;
+  --accent: #2b668c;
+  --accent-soft: #e8f1f6;
+  --point: #b83f54;  /* plum red: current menu item, heading rule */
+  --shadow: 0 1px 2px rgba(30, 60, 80, .06), 0 8px 24px rgba(30, 60, 80, .08);
   --sidebar-w: 280px;
 }
 
 /* ----- Dark mode (follows the system setting) ----- */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1a1816;
-    --surface: #23201d;
-    --raised: #2a2622;
-    --text: #ece7de;
-    --muted: #b3ab9f;
-    --faint: #857e73;
-    --border: #36312b;
-    --accent: #e0916b;
-    --accent-soft: #3b2a21;
+    --bg: #12191e;
+    --surface: #1a2329;
+    --raised: #202b32;
+    --text: #e6edf1;
+    --muted: #a9b7c0;
+    --faint: #84929b;
+    --border: #2a363e;
+    --accent: #8dbbd0;
+    --accent-soft: #1f3542;
+    --point: #ec8a97;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
   }
 }
@@ -120,13 +122,13 @@ h1, h2, .name { font-family: "Source Serif 4", Georgia, serif; font-weight: 600;
 .nav a {
   display: block;
   padding: 6px 0 6px 14px;
-  border-left: 2px solid transparent;
+  border-left: 2px solid var(--border);
   color: var(--muted);
   font-size: 14px; font-weight: 500;
   transition: color .15s, border-color .15s;
 }
 .nav a:hover { color: var(--text); text-decoration: none; }
-.nav a.active { color: var(--accent); border-left-color: var(--accent); }
+.nav a.active { color: var(--point); border-left-color: var(--point); }
 /* Sections that open as their own page, listed under the main menu */
 .nav .pages { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
 .nav .pages[hidden] { display: none; }
@@ -143,7 +145,7 @@ section h2 { font-size: 24px; margin: 0 0 20px; }
 section h2::after {
   content: ""; display: block;
   width: 28px; height: 2px;
-  background: var(--accent); opacity: .7;
+  background: var(--point); opacity: .8;
   margin-top: 10px;
 }
 
@@ -234,7 +236,7 @@ section h2::after {
   .nav { margin-top: 8px; padding-top: 0; border-top: 0; }
   .nav a { padding: 10px 0 10px 14px; font-size: 16px; }
 
-  .scrim { display: block; position: fixed; inset: 0; z-index: 30; background: rgba(20, 16, 12, .35); }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 30; background: rgba(12, 20, 26, .35); }
   .scrim[hidden] { display: none; }
   .menu-open { overflow: hidden; }
 
